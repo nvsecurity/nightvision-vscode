@@ -90,6 +90,8 @@ Now, let's create our target.
 
     <img width="500" alt="Targets page - details" src="https://raw.githubusercontent.com/nvsecurity/nightvision-vscode/HEAD/docs/images/target_4.png" />
 
+5. Below the details, set who owns the target and how it is tagged. The **Owner** is one person or one team of your organization. **Tags** take a key and a value, like `data type: PHI` or `environment: production`, or a single word. Pick an existing tag from the suggestions or type a new one and press **Add**. Changes save right away and show in the NightVision dashboard. Members of the target's organization who may edit the target can change them; everyone else sees them read-only.
+
 #### Configuring an authentication
 
 If your website or API is protected by an authentication, we can configure it so the security scan is able to access and reveal issues behind protected endpoints. Three authentication types are available: **Cookie**, **Header** and **Playwright** (recorded by performing the login in a browser). This example uses Playwright.

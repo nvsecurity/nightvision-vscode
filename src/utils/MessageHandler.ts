@@ -7,6 +7,9 @@ interface MessageHandlerApiProps {
   method: RequestInit['method'],
   url: string,
   body?: any,
+  // Extra request headers, such as X-Active-Organization. The extension sets
+  // the content type and the Authorization header itself.
+  headers?: Record<string, string>,
   setIsLoggedIn?: (val: boolean) => void,
 }
 
@@ -42,6 +45,7 @@ class MessageHandler {
     method,
     url,
     body,
+    headers,
     setIsLoggedIn,
   }: MessageHandlerApiProps): Promise<any> {
     const requestId = v4();
@@ -103,7 +107,7 @@ class MessageHandler {
       }
 
       const vscode = Messenger.getVsCodeAPI();
-      vscode.postMessage({ url, method, body, requestId });
+      vscode.postMessage({ url, method, body, headers, requestId });
     });
   }
 
