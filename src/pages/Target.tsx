@@ -32,6 +32,7 @@ import { TargetTypeLabel } from '@components/TargetTypeLabel';
 import { TextInput } from '@components/TextInput';
 import { messageHandler } from '@utils/MessageHandler';
 import { PageHeader } from '@components/PageHeader';
+import { TargetOwnershipSection } from '@pages/targets/components';
 import { API_URL, COMPLETED_SPEC_STATUSES, ERROR_SPEC_STATUSES } from '@constants/GlobalConstants';
 import { Exclusion } from '@components/exclusion';
 import { Chip } from '@components/chip';
@@ -796,6 +797,7 @@ export const TargetPage = () => {
                     )
                   )}
                 </div>
+                {targetId && <TargetOwnershipSection targetId={targetId} />}
               </div>
             )}
           </>

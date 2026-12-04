@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0]
+
+### Added
+- Edit a target's owner (a person or team in its organization) and tags from the Target page; changes save to NightVision and show in the dashboard
+
 ## [1.1.0]
 
 ### Changed

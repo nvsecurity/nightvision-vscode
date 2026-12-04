@@ -115,6 +115,7 @@ class SidebarProvider implements vscode.WebviewViewProvider {
         url,
         method,
         body,
+        headers,
       }: {
         command: string;
         requestId: string;
@@ -122,6 +123,7 @@ class SidebarProvider implements vscode.WebviewViewProvider {
         url: string;
         method: RequestInit['method'];
         body: RequestInit['body'];
+        headers?: Record<string, string>;
       } = data;
 
       if (url) {
@@ -130,6 +132,7 @@ class SidebarProvider implements vscode.WebviewViewProvider {
             method,
             body: JSON.stringify(body),
             headers: {
+              ...headers,
               accept: 'application/json',
               'Content-Type': 'application/json',
               Authorization: `Token ${this.nightvisionToken.value}`,
